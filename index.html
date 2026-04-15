@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calories Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8WcA9wQK/0w4sM0kQ8f4J7Qp8R9Q0XA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <i class="fa-solid fa-bowl-food"></i>
+      <span>Calories Tracker</span>
+    </div>
+    <nav class="nav-links">
+      <a class="active" href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="dashboard.html"><i class="fa-solid fa-chart-column"></i> Dashboard</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero-card card">
+      <div>
+        <h1>Track Your Daily Calories</h1>
+        <p>
+          Add meals, monitor totals, and stay within your daily calorie goal.
+        </p>
+      </div>
+      <div id="todaySummary" class="today-summary">
+        <h3>Today's Quick Summary</h3>
+        <p id="todayTotal">0 kcal</p>
+        <p id="todayStatus" class="status-tag">Within limit</p>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-user"></i> Weekly Body Profile</h2>
+      <form id="profileForm" class="entry-form">
+        <div class="input-group">
+          <label for="profileWeekDate">Week (pick any date in week)</label>
+          <input id="profileWeekDate" name="profileWeekDate" type="date" required />
+        </div>
+        <div class="input-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="heightCm">Height (cm)</label>
+          <input id="heightCm" name="heightCm" type="number" min="100" max="250" required />
+        </div>
+        <div class="input-group">
+          <label for="weightKg">Weight (kg)</label>
+          <input id="weightKg" name="weightKg" type="number" min="25" max="250" step="0.1" required />
+        </div>
+        <div class="input-group">
+          <label for="ageYears">Age (years)</label>
+          <input id="ageYears" name="ageYears" type="number" min="10" max="100" required />
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Save Weekly Profile
+          </button>
+        </div>
+      </form>
+      <p id="profileStatsText" class="info-text">Save profile to view BMR and maintenance calories.</p>
+    </section>
+
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-person-walking"></i> Daily Walking Activity</h2>
+      <form id="walkingForm" class="entry-form">
+        <div class="input-group">
+          <label for="walkingDate">Date</label>
+          <input id="walkingDate" name="walkingDate" type="date" required />
+        </div>
+        <div class="input-group">
+          <label for="walkingDistance">Walking Distance (km)</label>
+          <input
+            id="walkingDistance"
+            name="walkingDistance"
+            type="number"
+            min="0"
+            step="0.1"
+            placeholder="e.g. 4.5"
+            required
+          />
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Save Walking
+          </button>
+        </div>
+      </form>
+      <p id="walkingStatsText" class="info-text">Walking calories burn will be calculated from your profile.</p>
+    </section>
+
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-weight-scale"></i> Daily Weight Tracking</h2>
+      <form id="weightForm" class="entry-form">
+        <div class="input-group">
+          <label for="weightDate">Date</label>
+          <input id="weightDate" name="weightDate" type="date" required />
+        </div>
+        <div class="input-group">
+          <label for="dailyWeightKg">Weight (kg)</label>
+          <input
+            id="dailyWeightKg"
+            name="dailyWeightKg"
+            type="number"
+            min="25"
+            max="250"
+            step="0.1"
+            placeholder="e.g. 72.4"
+            required
+          />
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Save Weight
+          </button>
+        </div>
+      </form>
+      <p id="weightStatsText" class="info-text">Track daily weight to view weekly/monthly progress.</p>
+    </section>
+
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-plus"></i> Add Meal Entry</h2>
+      <form id="entryForm" class="entry-form">
+        <div class="input-group">
+          <label for="entryDate">Date</label>
+          <input id="entryDate" name="entryDate" type="date" required />
+        </div>
+        <div class="input-group">
+          <label for="mealType">Meal</label>
+          <select id="mealType" name="mealType" required>
+            <option value="tiffin">Tiffin (Morning)</option>
+            <option value="lunch">Lunch (Afternoon)</option>
+            <option value="dinner">Dinner (Night)</option>
+            <option value="snacks">Snacks (Anytime)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="foodName">Food Item</label>
+          <input
+            id="foodName"
+            name="foodName"
+            type="text"
+            placeholder="e.g. Idli, Rice, Salad"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="calories">Calories</label>
+          <input
+            id="calories"
+            name="calories"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="e.g. 250"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="protein">Protein (g)</label>
+          <input
+            id="protein"
+            name="protein"
+            type="number"
+            min="0"
+            step="0.1"
+            placeholder="e.g. 18"
+            required
+          />
+        </div>
+        <div class="form-actions">
+          <button id="saveEntryBtn" class="primary-btn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Add Entry
+          </button>
+          <button id="cancelEditBtn" class="secondary-btn hidden" type="button">
+            Cancel Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card summary-card">
+      <h2><i class="fa-solid fa-chart-pie"></i> Daily Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="label">Tiffin</span>
+          <span id="sumTiffin" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Lunch</span>
+          <span id="sumLunch" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Dinner</span>
+          <span id="sumDinner" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Snacks</span>
+          <span id="sumSnacks" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">BMR</span>
+          <span id="sumBmr" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Maintenance</span>
+          <span id="sumMaintenance" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Walk Burn</span>
+          <span id="sumWalkingBurn" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Target Need</span>
+          <span id="sumTargetNeed" class="value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Protein Intake</span>
+          <span id="sumProtein" class="value">0 g</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Protein Goal</span>
+          <span id="sumProteinGoal" class="value">0 g</span>
+        </div>
+      </div>
+      <div class="total-box">
+        <span>Total Intake</span>
+        <strong id="sumTotal">0 kcal</strong>
+      </div>
+      <p id="limitMessage" class="limit-message">You are within the daily limit.</p>
+      <p id="deficitMessage" class="limit-message">Calorie deficit/overage will appear here.</p>
+      <p id="proteinMessage" class="limit-message">Protein progress will appear here.</p>
+    </section>
+
+    <section class="card entries-card">
+      <h2><i class="fa-solid fa-list"></i> Entries for Selected Date</h2>
+      <div id="entriesContainer" class="entries-container"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

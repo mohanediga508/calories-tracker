@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calories Tracker Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8WcA9wQK/0w4sM0kQ8f4J7Qp8R9Q0XA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <i class="fa-solid fa-bowl-food"></i>
+      <span>Calories Tracker</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a class="active" href="dashboard.html"><i class="fa-solid fa-chart-column"></i> Dashboard</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <main id="dashboardReport" class="container">
+    <section class="card dashboard-top">
+      <h1><i class="fa-solid fa-gauge"></i> Reports Dashboard</h1>
+      <p>Track your last 7 days of calorie intake and meal distribution.</p>
+      <div class="toolbar-row">
+        <div class="range-toggle">
+          <button id="rangeWeeklyBtn" class="secondary-btn active-toggle" type="button">Weekly</button>
+          <button id="rangeMonthlyBtn" class="secondary-btn" type="button">Monthly</button>
+        </div>
+        <div class="export-actions">
+          <button id="exportPdfBtn" class="secondary-btn" type="button"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+          <button id="exportExcelBtn" class="secondary-btn" type="button"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          <button id="exportImageBtn" class="secondary-btn" type="button"><i class="fa-solid fa-image"></i> Image</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-cards">
+      <article class="card stat-card">
+        <h3>7-Day Total</h3>
+        <p id="sevenDayTotal">0 kcal</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Daily Average</h3>
+        <p id="dailyAverage">0 kcal</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Highest Day</h3>
+        <p id="highestDay">N/A</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Avg Deficit / Over</h3>
+        <p id="avgDeficit">0 kcal</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Deficit Days</h3>
+        <p id="deficitDays">0</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Over-Calorie Days</h3>
+        <p id="overDays">0</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Avg Protein</h3>
+        <p id="avgProtein">0 g</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Protein Goal Hit Days</h3>
+        <p id="proteinHitDays">0</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Weight Change</h3>
+        <p id="weightChange">0 kg</p>
+      </article>
+    </section>
+
+    <section class="dashboard-charts">
+      <article class="card chart-card">
+        <h2>Last 7 Days Calories (Bar)</h2>
+        <canvas id="weeklyBarChart"></canvas>
+      </article>
+      <article class="card chart-card">
+        <h2>Meal Distribution (Pie)</h2>
+        <canvas id="mealPieChart"></canvas>
+      </article>
+    </section>
+
+    <section class="dashboard-charts">
+      <article class="card chart-card">
+        <h2>Deficit / Over Trend (Last 7 Days)</h2>
+        <canvas id="deficitBarChart"></canvas>
+      </article>
+      <article class="card chart-card">
+        <h2>Protein Trend</h2>
+        <canvas id="proteinBarChart"></canvas>
+      </article>
+    </section>
+
+    <section class="dashboard-charts">
+      <article class="card chart-card">
+        <h2>Weight Trend</h2>
+        <canvas id="weightLineChart"></canvas>
+      </article>
+      <article class="card chart-card">
+        <h2>Fitness Notes</h2>
+        <div id="fitnessNotes" class="daily-totals-list"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Daily Totals</h2>
+      <div id="dailyTotalsList" class="daily-totals-list"></div>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
